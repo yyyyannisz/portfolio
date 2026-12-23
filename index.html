@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yannis Zhu Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one shell and one palette for every view (home and each project). Every view uses the same parts:
+   a wordmark hero with a spec list, a 68ch reading column, wide figure rows, and one deep band. */
+:root{
+  --paper:#f2f6f5; --surface:#ffffff; --ink:#10302f; --muted:#56706e; --line:#d3dfdd;
+  --accent:#0f6b63; --accent-soft:#dcece8; --on-accent:#ffffff;
+  --flag:#b9831f; --flag-soft:#f6e9cc;
+  --deep:#11393a; --deep-ink:#e4f0ee; --deep-muted:#9dbcb8; --deep-accent:#7fd3c6; --deep-flag:#f0c46a;
+  --shadow:rgba(16,48,47,.45);
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1a1a; --surface:#142625; --ink:#e1eeec; --muted:#93aeab; --line:#24403e;
+  --accent:#3fb7a9; --accent-soft:#16322f; --on-accent:#0b2b2b;
+  --flag:#e2ad4d; --flag-soft:#2b2312;
+  --deep:#0a2526; --deep-muted:#8fb2ae;
+  --shadow:rgba(0,0,0,.6); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#0d1a1a; --surface:#142625; --ink:#e1eeec; --muted:#93aeab; --line:#24403e;
+  --accent:#3fb7a9; --accent-soft:#16322f; --on-accent:#0b2b2b;
+  --flag:#e2ad4d; --flag-soft:#2b2312;
+  --deep:#0a2526; --deep-muted:#8fb2ae;
+  --shadow:rgba(0,0,0,.6); color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;margin:0;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.col{max-width:68ch}
+.view[hidden]{display:none}
+.view:focus{outline:none}
+section{padding-block:72px 0}
+.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:700;margin-top:10px}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{margin:14px 0 0}
+strong{font-weight:600}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:var(--ink)}
+.muted{color:var(--muted)}
+.sub{margin-top:56px}
+
+/* Site nav */
+.site{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.site .brand{font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.site ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.site ul a{font-size:14.5px;font-weight:500;color:var(--muted);text-decoration:none;padding-block:6px;border-bottom:2px solid transparent}
+.site ul a:hover{color:var(--ink)}
+.site ul a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+
+/* Hero */
+.hero{padding-block:56px 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(56px,10vw,124px);line-height:.9;font-weight:800;letter-spacing:-.035em;margin-top:14px}
+.hero h1 span{color:var(--accent)}
+.hero h1.long{font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.03em}
+.thesis{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.8vw,30px);line-height:1.25;margin-top:20px;max-width:24ch;text-wrap:balance}
+.spec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.spec li{padding:12px 0 14px;border-bottom:1px solid var(--line);min-width:0}
+.spec li:nth-child(odd){padding-right:16px}
+.spec b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spec span{font-size:15px;line-height:1.4}
+.hero-fig{position:relative;margin:48px 0 0}
+.hero-fig.duo{padding-bottom:4%}
+.hero-fig .dash{width:84%;border-radius:12px;box-shadow:0 30px 60px -30px var(--shadow);border:1px solid var(--line)}
+.hero-fig .full{width:100%;border-radius:12px;box-shadow:0 30px 60px -30px var(--shadow);border:1px solid var(--line)}
+.hero-fig .phone{position:absolute;right:0;bottom:0;width:23%}
+.phone-img{border-radius:13.3% / 6.4%;box-shadow:0 24px 50px -20px var(--shadow),0 0 0 1px var(--line)}
+.hero-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.duo + .hero-cap{max-width:84%}
+
+/* Home: project list */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 36px;margin-top:36px}
+.pcard{display:block;color:inherit;text-decoration:none;min-width:0}
+.pcard figure{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 50px -30px var(--shadow)}
+.pcard figure img.main{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .3s ease}
+.pcard figure img.phone{position:absolute;right:4%;bottom:6%;width:19%}
+.pcard:hover figure img.main{transform:scale(1.02)}
+.pcard .label{display:block;margin-top:20px}
+.pcard h3{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:8px}
+.pcard h3 span{color:var(--accent)}
+.pcard h3.long{font-size:clamp(24px,2.8vw,32px);line-height:1.08;letter-spacing:-.025em}
+.pcard .kind{font-family:var(--display);font-weight:500;font-size:18px;line-height:1.3;color:var(--muted);margin-top:6px}
+.pcard .sum{font-size:16.5px;margin-top:10px;max-width:46ch}
+.pcard:hover .go::after{transform:translateX(4px) rotate(45deg)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;font-size:15px;color:var(--accent)}
+.go::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+
+/* Text with an aside */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:start}
+.skills{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
+.skills ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+.skills li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-weight:600;font-size:16px}
+.skills li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-weight:500;font-size:13px;color:var(--accent);padding-top:2px}
+.skills li small{grid-column:2;display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:-6px}
+.stat{display:flex;gap:18px;align-items:baseline;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.stat strong{font-family:var(--display);font-size:52px;line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.03em}
+.stat span{font-size:15px;color:var(--muted);max-width:40ch}
+
+/* Principles */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.pr{border-top:3px solid var(--accent);padding-top:16px}
+.pr.flag{border-color:var(--flag)}
+.pr p{font-size:15.5px;color:var(--muted);margin-top:8px}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.card .q{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.04em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h3{margin-top:8px}
+.card p{font-size:15.5px;color:var(--muted);margin-top:10px}
+.card p strong{color:var(--ink)}
+.pill{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 9px}
+
+/* Figures */
+figure{margin:0;min-width:0}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:14px}
+figcaption b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
+.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;margin-top:36px}
+.shot{border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 40px -26px var(--shadow)}
+.fig-full{margin-top:36px}
+.fig-full figcaption{max-width:78ch}
+
+/* Step sequence */
+.steps-seq{margin:44px 0 0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:0;list-style:none;padding:0;border-top:1.5px solid var(--ink)}
+.steps-seq li{padding:12px 14px 0 0;min-width:0;font-size:14px;line-height:1.35;font-weight:500;position:relative}
+.steps-seq li i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.steps-seq li small{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:4px}
+.steps-seq li.hard i{color:var(--flag)}
+.steps-seq li.hard::before{content:"";position:absolute;top:-1.5px;left:0;right:14px;height:3px;background:var(--flag)}
+.seq-note{font-size:13px;color:var(--muted);margin-top:14px}
+.seq-note mark{background:var(--flag-soft);color:var(--ink);padding:1px 5px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+/* Timeline */
+.timeline{position:relative;margin-top:36px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl{position:relative;padding-bottom:48px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-34px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.tl h3{margin-top:6px}
+.tl > p{max-width:68ch}
+.heard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+.heard.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.heard article{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.heard .said{margin:0;padding:20px 22px;background:var(--flag-soft);font-style:italic;font-size:16.5px;line-height:1.5}
+.heard .did{padding:18px 22px 20px}
+.heard .did p{font-size:15.5px;color:var(--muted);margin-top:0}
+.heard .did p strong{color:var(--ink)}
+.heard small{display:block;font-family:var(--mono);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.heard .said small{color:var(--flag)}
+.heard .did small{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}
+.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles div{border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.tiles strong{display:block;font-family:var(--display);font-size:40px;line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tiles span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:8px}
+
+/* Results */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.versus div{background:var(--accent-soft);border-radius:10px;padding:16px;text-align:center}
+.versus strong{display:block;font-family:var(--display);font-size:36px;line-height:1.1;font-weight:800;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.versus span{font-size:13.5px;font-weight:500;color:var(--ink)}
+.diverge{position:relative;height:176px;margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.diverge::before{content:"";position:absolute;left:0;right:0;top:60px;height:1px;background:var(--muted)}
+.diverge div{position:relative}
+.diverge i{position:absolute;left:22%;right:22%;border-radius:5px}
+.diverge .neg{top:61px;height:80px;background:var(--flag)}
+.diverge .pos{top:20px;height:40px;background:var(--accent)}
+.diverge b{position:absolute;left:0;right:0;text-align:center;font-family:var(--display);font-size:20px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.diverge .neg + b{top:148px}
+.diverge .pos + b{top:-4px}
+.diverge-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;font-size:13.5px;font-weight:500;margin-top:6px}
+.card .note{font-size:14px;margin-top:16px}
+.themes .card{display:flex;flex-direction:column}
+.themes blockquote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-style:italic;font-size:16px;line-height:1.5;color:var(--ink)}
+.themes .move{margin-top:auto;padding-top:16px;font-size:14.5px;font-weight:600;color:var(--accent)}
+.card .why{margin-top:auto;padding-top:14px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.card .why::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:12px}
+.card .why small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.themes .move small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* Deep band */
+.band{background:var(--deep);color:var(--deep-ink);margin-top:88px;padding-block:72px}
+.band .label{color:var(--deep-accent)}
+.band p{color:var(--deep-muted)}
+.band h2,.band h3{color:var(--deep-ink)}
+.flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.flow li,.lessons article{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 14px;min-width:0}
+.flow li b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--deep-accent);margin-bottom:8px}
+.flow li.cl b{color:var(--deep-flag)}
+.flow li span{font-size:15px;line-height:1.4;color:var(--deep-ink)}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;width:8px;height:8px;border-top:2px solid rgba(255,255,255,.35);border-right:2px solid rgba(255,255,255,.35);transform:translateY(-50%) rotate(45deg)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--deep-muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend .k1{background:var(--deep-accent)}
+.legend .k2{background:var(--deep-flag)}
+.band .tiles{margin-top:36px}
+.band .tiles div{border-color:rgba(255,255,255,.2)}
+.band .tiles strong{color:var(--deep-accent)}
+.band .tiles span{color:var(--deep-muted)}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.lessons article{padding:22px}
+.lessons p{font-size:15.5px;margin-top:8px}
+.blueprint{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -30px var(--shadow);padding:28px}
+.bp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
+.bp-name{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:6px 0 0}
+.blueprint .chips{margin-top:0}
+.blueprint .flow{margin-top:26px}
+.blueprint .flow li{background:var(--paper);border-color:var(--line)}
+.blueprint .flow li b{color:var(--accent)}
+.blueprint .flow li.cl b{color:var(--flag)}
+.blueprint .flow li span{color:var(--ink)}
+.blueprint .flow li:not(:last-child)::after{border-color:var(--muted)}
+.blueprint .legend{color:var(--muted)}
+.blueprint .legend .k1{background:var(--accent)}
+.blueprint .legend .k2{background:var(--flag)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--deep-accent);color:var(--deep)}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:var(--deep-ink)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+
+/* Next list, notes, pager */
+.next{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.next li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.next li b{font-weight:600}
+.next li span{color:var(--muted)}
+.next li span strong{color:var(--ink)}
+.tiles + .next{margin-top:36px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:15.5px;color:var(--muted);margin-top:28px;max-width:86ch}
+.box strong,.box em{color:var(--ink)}
+.pager{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:88px;padding-top:24px;border-top:1.5px solid var(--ink)}
+.pager a{text-decoration:none;font-weight:600;font-size:15px}
+.pager .nextp{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;color:var(--ink)}
+.pager .nextp span{color:var(--accent)}
+.pager .nextp small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+.fine{font-size:13px;color:var(--muted);margin-top:20px}
+footer{margin-top:72px;padding-block:28px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:inherit}
+
+@media (max-width:640px){
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .site .wrap{flex-wrap:wrap;row-gap:0;padding-block:8px 0;min-height:0}
+  .site ul{width:100%;gap:18px;overflow-x:auto}
+  .site ul a{display:block;white-space:nowrap}
+}
+@media (max-width:900px){
+  .hero-top,.two,.project{grid-template-columns:minmax(0,1fr);gap:28px}
+  .principles,.cards,.cards.c2,.heard,.heard.c3,.lessons{grid-template-columns:minmax(0,1fr)}
+  .phones,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide{grid-template-columns:minmax(0,1fr)}
+  .steps-seq{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li::after{display:none}
+  .next li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .pgrid{gap:44px 24px}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  section{padding-block:56px 0}
+  .site ul a{font-size:14px}
+  .tiles.c3{grid-template-columns:minmax(0,1fr)}
+  .site ul .all{display:none}
+  .hero-fig .dash{width:100%}
+  .hero-fig .phone{position:relative;width:52%;margin:-30% 0 0 auto}
+  .duo + .hero-cap{max-width:100%}
+  .steps-seq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .pager .nextp small{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.btn,.pcard figure img.main,.go::after{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="site" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="#home">Yannis Zhu</a>
+    <ul>
+      <li class="all"><a href="#home" data-view="home">Work</a></li>
+      <li><a href="#cyberduck" data-view="cyberduck">CyberDuck</a></li>
+      <li><a href="#trachpal" data-view="trachpal">TrachPal</a></li>
+      <li><a href="#facilitrain" data-view="facilitrain">FaciliTrain</a></li>
+      <li><a href="#ar-training" data-view="ar-training">AR Training</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================================ HOME ================================ -->
+<div class="view" id="view-home" tabindex="-1">
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="label">HCI Researcher · Product Builder · Software Engineer</div>
+      <h1>Yannis <span>Zhu</span></h1>
+      <p class="thesis">I design, build, and evaluate interactive tools that help people learn and practice complex skills.</p>
+    </div>
+    <ul class="spec" aria-label="About">
+      <li><b>Now</b><span>Master's student in Connective Media, Cornell Tech</span></li>
+      <li><b>Previously</b><span>MIT Media Lab, Center for Constructive Communication</span></li>
+      <li><b>Areas</b><span>Healthcare technology, human–AI interaction, XR</span></li>
+      <li><b>Published</b><span>ACM CSCW 2026</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="wrap" style="padding-top:44px">
+  <p class="lede col">I'm Yannis Zhu, a master's student in Connective Media at Cornell Tech. On TrachPal, I prototyped caregiver and clinician interfaces for a system that pairs pediatric tracheostomy care practice with a physical training model. Previously, at the MIT Media Lab's Center for Constructive Communication, I helped develop FaciliTrain, a voice-based tool that gives people real-time feedback as they practice facilitating conversations.</p>
+</section>
+
+<section class="wrap">
+  <div class="label">Selected projects</div>
+  <h2>Four case studies</h2>
+  <div class="pgrid">
+    <a class="pcard" href="#cyberduck">
+      <figure>
+        <img class="main" src="img/cd-card.jpg" alt="CyberDuck, a white plush duck with a gesture sensor on the desk in front of it" width="1400" height="874">
+      </figure>
+      <span class="label">Cornell Tech · Interactive Devices</span>
+      <h3>Cyber<span>Duck</span></h3>
+      <p class="kind">Raspberry Pi desk companion</p>
+      <p class="sum">A voice, gesture and camera device that supports focused work.</p>
+      <span class="go">Read the case study</span>
+    </a>
+    <a class="pcard" href="#trachpal">
+      <figure>
+        <img class="main" src="img/tp-1.jpg" alt="TrachPal clinician dashboard with one family flagged for review" width="2040" height="1298">
+        <img class="phone phone-img" src="img/tp-2.jpg" alt="TrachPal caregiver app asking whether to share a practice summary" width="585" height="1218">
+      </figure>
+      <span class="label">Cornell Tech · Weill Cornell collaboration</span>
+      <h3>Trach<span>Pal</span></h3>
+      <p class="kind">Pediatric trach care support</p>
+      <p class="sum">A caregiver practice app paired with a physical training model.</p>
+      <span class="go">Read the case study</span>
+    </a>
+    <a class="pcard" href="#facilitrain">
+      <figure>
+        <img class="main" src="img/ft-1.jpg" alt="FaciliTrain interface with three AI participants around a virtual round table" width="2000" height="1253">
+      </figure>
+      <span class="label">MIT Media Lab · CSCW 2026</span>
+      <h3>Facili<span>Train</span></h3>
+      <p class="kind">AI facilitation training</p>
+      <p class="sum">Real-time voice coaching for practicing conversation facilitation.</p>
+      <span class="go">Read the case study</span>
+    </a>
+    <a class="pcard" href="#ar-training">
+      <figure>
+        <img class="main" src="img/ar-orient.jpg" alt="AR prototype still: a Materials icon floating beside the materials shelf with a Pinch to open prompt" width="1456" height="818">
+      </figure>
+      <span class="label">Cornell Tech · 3D Interaction Design</span>
+      <h3 class="long">AR-Assisted <span>Laser Cutter Training</span></h3>
+      <p class="kind">AR training prototype</p>
+      <p class="sum">Spatial guidance for first-time laser cutter users.</p>
+      <span class="go">Read the case study</span>
+    </a>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- ============================== CYBERDUCK ============================== -->
+<div class="view" id="view-cyberduck" tabindex="-1" hidden>
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="label">Case study · Interactive devices · 2025</div>
+      <h1>Cyber<span>Duck</span></h1>
+      <p class="thesis">A desk companion that helps you focus, and knows when to stay quiet.</p>
+    </div>
+    <ul class="spec" aria-label="Project details">
+      <li><b>Team</b><span>Yannis Zhu &amp; Amy Chen</span></li>
+      <li><b>My part</b><span>Timer Mode, phone detection, storyboards, Wizard-of-Oz evaluation</span></li>
+      <li><b>Hardware</b><span>Raspberry Pi 4, APDS-9960 gesture sensor, USB mic and camera, speaker</span></li>
+      <li><b>Software</b><span>Python, Vosk speech recognition, TensorFlow Lite, Gemini API</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="col">
+    <div class="label">Overview</div>
+    <h2>One plush duck, two ways to help</h2>
+    <p class="lede">Timer Mode structures a focus session with short voice prompts. TA Mode guides you through a problem with questions instead of handing over the answer. A hand gesture switches between them: up for Timer, down for TA.</p>
+    <p>Amy led TA Mode and mode switching. I led Timer Mode. We made the core design decisions together.</p>
+  </div>
+  <div class="wide">
+    <figure><img class="shot" loading="lazy" src="img/cd-front.jpg" style="height:520px;width:100%;object-fit:contain;background:var(--surface)" alt="CyberDuck from the front with the gesture sensor board on the desk" width="900" height="1599"><figcaption><b>Sensing</b>The APDS-9960 sits in front of the duck to read hand gestures.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/cd-side.jpg" style="height:520px;width:100%;object-fit:contain;background:var(--surface)" alt="CyberDuck from the side wearing a small pouch that holds the speaker" width="900" height="1112"><figcaption><b>Housing</b>The speaker rides in an external pouch, so it can be charged or replaced without opening the duck.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">Timer Mode</div>
+    <h2>A focus session, start to finish</h2>
+  </div>
+  <ol class="steps-seq" style="--n:5" aria-label="The steps of a focus session">
+    <li><i>Step 1</i>Set up<small>Say your task and pick a short, medium or long session.</small></li>
+    <li><i>Step 2</i>Breathe<small>A short breathing exercise marks the start.</small></li>
+    <li><i>Step 3</i>Focus<small>Quiet, with mid-session encouragement and presence check-ins.</small></li>
+    <li><i>Step 4</i>Five minutes left<small>A soft sound plays before any spoken message.</small></li>
+    <li><i>Step 5</i>Recap<small>If a phone was detected, the duck asks what you got done.</small></li>
+  </ol>
+  <figure class="fig-full"><img class="shot" loading="lazy" src="img/cd-story.jpg" alt="Hand-drawn storyboard of Timer Mode from choosing a duration to the end of the session" width="1600" height="1135"><figcaption><b>Storyboard</b>The early Timer Mode flow.</figcaption></figure>
+</section>
+
+<section class="wrap">
+  <div class="label">Camera sensing</div>
+  <h2>Catch real distraction, ignore a glance</h2>
+  <p class="col">I added phone detection with a small model trained in Teachable Machine and run on the Pi with TensorFlow Lite. CyberDuck gives a reminder only when a phone stays in view above 0.95 confidence for five seconds, which limits false alarms and unnecessary interruptions.</p>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div class="label">What testing changed</div>
+    <h2>Timing mattered more than intelligence</h2>
+    <p class="col">Three Wizard-of-Oz sessions showed that badly timed speech breaks focus. We moved toward a predictable timer structure, a clear signal for when the duck is listening, and silence as a valid response. About ten people later tried the prototype at our class presentation. The room was noisy, so they mainly tested gesture switching and Timer Mode, and extended voice conversation saw little testing.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.youtube.com/watch?v=iJYPonsWY54" target="_blank" rel="noopener">Watch the demo video</a>
+      <a class="btn ghost" href="https://github.com/yyyyannisz/Interactive-Lab-Hub/tree/Fall2025/Final%20Project" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="pager">
+    <a href="#home">All work</a>
+    <a class="nextp" href="#trachpal"><small>Next case study</small>Trach<span>Pal</span></a>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- ============================== TRACHPAL ============================== -->
+<div class="view" id="view-trachpal" tabindex="-1" hidden>
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="label">Case study · Health tech · 2026</div>
+      <h1>Trach<span>Pal</span></h1>
+      <p class="thesis">Helping parents practice tracheostomy care at home, and showing their care team who needs help.</p>
+    </div>
+    <ul class="spec" aria-label="Project details">
+      <li><b>Role</b><span>Product design &amp; prototyping</span></li>
+      <li><b>Timeline</b><span>Fall 2026</span></li>
+      <li><b>Partners</b><span>Cornell Tech MakerLAB, Weill Cornell Medicine</span></li>
+      <li><b>Program</b><span>Make:Health · NYP Simulation Discharge Program</span></li>
+      <li><b>Deliverables</b><span>Caregiver app, clinician dashboard, connected prototype</span></li>
+      <li><b>Tools</b><span>Figma, HTML/CSS/JavaScript</span></li>
+    </ul>
+  </div>
+  <figure class="hero-fig duo">
+    <img class="dash" src="img/tp-1.jpg" alt="Clinician dashboard showing the Chen family flagged for review after sharing a suctioning session" width="2040" height="1298">
+    <img class="phone phone-img" src="img/tp-2.jpg" alt="Caregiver app screen asking whether to share a practice summary with the care team" width="585" height="1218">
+  </figure>
+  <div class="hero-cap"><span>Two sides of one system: the caregiver app (right) and the care team's dashboard (left).</span><span>All names and data are demo data.</span></div>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="two">
+    <div class="col">
+      <div class="label">The problem</div>
+      <h2>Parents learn trach care in the hospital, then do it alone at home</h2>
+      <p class="lede">When a child goes home with a new tracheostomy, a parent becomes the person who keeps that airway clear. Before discharge they have to learn four skills well enough to do them on their own child.</p>
+      <p>Hospitals teach these skills on high-fidelity simulators, which work well but are expensive and scarce, so each family gets only a few practice sessions. After discharge, the care team has little view into how practice is going. They usually find out when something goes wrong or at the next visit. Some caregivers also face language or literacy barriers that make text-heavy instructions hard to use.</p>
+    </div>
+    <aside class="skills" aria-label="Skills caregivers learn">
+      <div class="label">Before discharge, caregivers learn</div>
+      <ol>
+        <li>Stoma / neck care<small>Clean the skin around the opening</small></li>
+        <li>Trach tie change<small>Replace the ties that hold the tube in place</small></li>
+        <li>Suctioning<small>Clear mucus from the tube</small></li>
+        <li>Tube change<small>Swap the tracheostomy tube itself</small></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">Starting point</div>
+    <h2>A low-cost practice model, and no way to guide or follow practice at home</h2>
+    <p>Cornell Tech's MakerLAB and the NewYork-Presbyterian / Weill Cornell Simulation Discharge Program had already built a low-cost 3D-printed pediatric trach model that families can take home. One family had used an early version to practice before bringing their child home.</p>
+    <p>The partners had two open needs. Families needed step-by-step guidance that works with pictures first and in Spanish, not just English text. The care team wanted a way to see how home practice was going. My brief was to design the digital companion to the model.</p>
+  </div>
+  <div class="stat"><strong>+75%</strong><span>The partner study's primary goal: more bedside practice opportunities for families over one year.</span></div>
+</section>
+
+<section class="wrap">
+  <div class="label">Design principles</div>
+  <h2>Three rules that shaped every screen</h2>
+  <div class="principles">
+    <div class="pr"><h3>Practice, not care</h3><p>TrachPal is for rehearsing on a model. Every screen says to stop and ask the care team if unsure, and the Help page states plainly that the app is not for emergencies.</p></div>
+    <div class="pr"><h3>Pictures first</h3><p>Each step leads with a clinician-approved illustration, kept to one action per screen, so caregivers can follow along even if reading is hard. Listen and watch options sit beside every step.</p></div>
+    <div class="pr flag"><h3>The family decides what to share</h3><p>Nothing reaches the care team unless the caregiver taps Share. Clinicians see a summary written by the family, not a live feed of their activity.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="label">Caregiver app</div>
+  <h2>Guided practice that ends with a choice to share</h2>
+  <p class="col">Caregivers pick a skill, or scan the QR code on their model to jump straight in. Practice runs one step at a time. If a step feels hard, they flag it with one tap or leave a note for the care team.</p>
+  <div class="phones">
+    <figure><img class="phone-img" loading="lazy" src="img/tp-3.jpg" alt="Home screen listing four skills with progress badges" width="585" height="1218"><figcaption><b>Home</b>Each skill shows where the family left off.</figcaption></figure>
+    <figure><img class="phone-img" loading="lazy" src="img/tp-4.jpg" alt="Practice step 4 with an illustration and a Marked as difficult button" width="585" height="1218"><figcaption><b>Guided step</b>An illustration, one instruction, and one tap to flag a hard step.</figcaption></figure>
+    <figure><img class="phone-img" loading="lazy" src="img/tp-5.jpg" alt="Confidence rating screen with a 1 to 5 scale, 2 selected" width="585" height="1218"><figcaption><b>Confidence</b>A quick 1–5 self-rating after each session.</figcaption></figure>
+    <figure><img class="phone-img" loading="lazy" src="img/tp-2.jpg" alt="Share with care team screen summarizing flagged steps and a note" width="585" height="1218"><figcaption><b>Share</b>The family sees exactly what will be sent before anything goes.</figcaption></figure>
+  </div>
+  <ol class="steps-seq" aria-label="The six suctioning steps">
+    <li><i>Step 1</i>Position the model</li>
+    <li><i>Step 2</i>Wash your hands</li>
+    <li><i>Step 3</i>Prepare the catheter</li>
+    <li class="hard"><i>Step 4 · flagged</i>Insert to the taught depth</li>
+    <li class="hard"><i>Step 5 · flagged</i>Apply suction while withdrawing</li>
+    <li><i>Step 6</i>Observe and complete</li>
+  </ol>
+  <p class="seq-note">Suctioning, as the app teaches it. In the demo scenario, the Chen family <mark>flags steps 4 and 5</mark>, where depth and timing are hardest to judge.</p>
+</section>
+
+<section class="wrap">
+  <div class="label">Clinician dashboard</div>
+  <h2>A short list of who needs teaching time</h2>
+  <p class="col">Nurses don't have time to call every family. The dashboard puts flagged cases at the top and says where to start. Every signal is labeled as caregiver-reported, so no one mistakes it for a clinical assessment.</p>
+  <div class="wide">
+    <figure><img class="shot" loading="lazy" src="img/tp-6.jpg" alt="Practice summary showing what the caregiver practiced, which steps were difficult, and their note" width="2040" height="1298"><figcaption><b>Practice summary</b>What was practiced, what was hard, and what the family needs, in their own words.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/tp-7.jpg" alt="Family detail page with training record table and flagged steps" width="2040" height="1298"><figcaption><b>Family detail</b>The full training record across all four skills, with options to mark the case reviewed or plan a check-in call.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/tp-8.jpg" alt="Training content screen where clinicians review the step image and instruction caregivers see" width="2040" height="1298"><figcaption><b>Training content</b>Clinicians review the exact image and wording caregivers will see, then approve it or request changes.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/tp-1.jpg" alt="Overview with cases table and today at a glance panel" width="2040" height="1298"><figcaption><b>Overview</b>A new summary arrives as a flagged case, with counts for what needs attention today.</figcaption></figure>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div class="label">One system</div>
+    <h2>What a family shares becomes the care team's next action</h2>
+    <p class="col">The two sides were designed as one loop. In the connected prototype, sharing on the phone updates the dashboard live, so stakeholders can watch a single session travel from practice to follow-up.</p>
+    <ol class="flow" aria-label="How a practice session reaches the care team">
+      <li><b>Caregiver</b><span>Practices suctioning on the model</span></li>
+      <li><b>Caregiver</b><span>Flags steps 4 and 5 as hard</span></li>
+      <li><b>Caregiver</b><span>Rates confidence 2 out of 5</span></li>
+      <li><b>Caregiver</b><span>Taps Share with care team</span></li>
+      <li class="cl"><b>Care team</b><span>Sees the family flagged for review</span></li>
+      <li class="cl"><b>Care team</b><span>Plans a check-in before the first real attempt</span></li>
+    </ol>
+    <div class="legend"><span><i class="k1"></i>In the caregiver app</span><span><i class="k2"></i>On the clinician dashboard</span></div>
+    <div class="cta">
+      <a class="btn primary" href="https://yyyyannisz.github.io/Trachpal/" target="_blank" rel="noopener">Try the connected prototype</a>
+      <a class="btn ghost" href="https://yyyyannisz.github.io/Trachpal/caregiver.html" target="_blank" rel="noopener">Caregiver app</a>
+      <a class="btn ghost" href="https://yyyyannisz.github.io/Trachpal/clinician.html" target="_blank" rel="noopener">Clinician dashboard</a>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="label">Key decisions</div>
+  <h2>Where I drew the lines</h2>
+  <div class="cards">
+    <article class="card"><div class="q">Confidence scores</div><h3>Label them as teaching signals</h3><p>Self-rated confidence is useful for deciding who to call, but it isn't a measure of skill. Both sides say so on screen, so a low score prompts a conversation, not a judgment.</p></article>
+    <article class="card"><div class="q">Monitoring vs. sharing</div><h3>Summaries, not a live feed</h3><p>Parents practicing a frightening skill shouldn't feel watched. They choose when to share, see exactly what's included, and can add a note in their own words.</p></article>
+    <article class="card"><div class="q">Content ownership</div><h3>Clinicians approve every step</h3><p>Hospitals teach slightly different techniques, such as catheter depth. The Training content screen lets each team review and adapt instructions before families see them.</p></article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">What's next</div>
+    <h2>From prototype to pilot</h2>
+  </div>
+  <ul class="next">
+    <li><b>Pilot</b><span>Test with a small group of families and nurses alongside the 3D-printed model.</span></li>
+    <li><b>Access</b><span>Add Spanish and graphics-only versions of every step, the partners' most urgent request.</span></li>
+    <li><b>Measure</b><span>Track what the partner study already measures: how often families practice, how confident they feel, and how long it takes to perform each skill for the first time.</span></li>
+    <li><b>Learn</b><span>Find out which signals on the dashboard actually lead to useful check-ins, and remove the rest.</span></li>
+  </ul>
+  <p class="fine">Prototype screens use fictional demo data. TrachPal is a practice tool and is not for medical emergencies.</p>
+  <div class="pager">
+    <a href="#home">All work</a>
+    <a class="nextp" href="#facilitrain"><small>Next case study</small>Facili<span>Train</span></a>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- ============================= FACILITRAIN ============================= -->
+<div class="view" id="view-facilitrain" tabindex="-1" hidden>
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="label">Case study · AI × human skill-building · 2026</div>
+      <h1>Facili<span>Train</span></h1>
+      <p class="thesis">Designing an AI that helps people practice hard conversations.</p>
+    </div>
+    <ul class="spec" aria-label="Project details">
+      <li><b>Role</b><span>Researcher &amp; designer: user research, interaction design, analysis</span></li>
+      <li><b>Team</b><span>6 researchers across MIT, Cornell, Stanford, Northeastern</span></li>
+      <li><b>Methods</b><span>Formative study, randomized pilot, interviews, thematic analysis</span></li>
+      <li><b>Outcome</b><span>CSCW 2026 paper + poster, Salt Lake City</span></li>
+    </ul>
+  </div>
+  <figure class="hero-fig">
+    <img class="full" src="img/ft-1.jpg" alt="FaciliTrain interface: a virtual round table with three AI participants, a technique sidebar, definitions panel, and a Start Recording button" width="2000" height="1253">
+  </figure>
+  <div class="hero-cap"><span>The practice screen: three AI participants at a virtual table, the technique list (left) and the current definition (right).</span><span>Published at ACM CSCW 2026.</span></div>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="col">
+    <div class="label">Overview</div>
+    <h2>Accuracy wasn't the whole story. How the feedback felt mattered just as much.</h2>
+    <p class="lede">A voice-based training system where learners lead a simulated group conversation with AI participants, practice evidence-based communication techniques, and get feedback that supports reflection instead of grading.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><div class="q">The challenge</div><p>Skills like validating someone, drawing out quiet voices, and bridging perspectives come from practice with coaching, and coaching doesn't scale.</p></article>
+    <article class="card"><div class="q">What I helped build</div><p>A voice-first simulation with three AI personas, a five-technique curriculum, and an LLM feedback loop built to support reflection rather than hand out pass/fail grades.</p></article>
+    <article class="card"><div class="q">What we learned</div><p>Across 24 participants, learners overwhelmingly wanted AI feedback even when they doubted it, and seeing their own gaps cost them confidence. Both findings changed what "good feedback" meant in our design.</p></article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="two">
+    <div class="col">
+      <div class="label">The problem</div>
+      <h2>The conversations that matter most are the hardest to practice</h2>
+      <p class="lede">Good facilitation is what lets a group conversation stay inclusive and constructive, especially when people disagree or share something personal. But training a facilitator is expensive.</p>
+      <p>It takes <strong>expert coaches, live practice partners, and repeated feedback</strong>, and most people never get any of the three.</p>
+      <p>Existing AI tools mostly fell into two camps. Some offered <strong>one-on-one, text-based</strong> practice, which misses what makes group conversations hard: several voices at once, real-time pressure, and speaking rather than typing. Others made <strong>AI the facilitator</strong>, taking the human out of the conversation entirely.</p>
+      <p>We took a third position: <strong>use AI to build human capacity, not replace it.</strong> Each person who learns to hold a hard conversation well goes on to support many more in their own community. That multiplier is something an AI facilitator can't replicate.</p>
+    </div>
+    <aside class="skills" aria-label="What facilitator training takes">
+      <div class="label">Training a facilitator takes</div>
+      <ol>
+        <li>Expert coaches</li>
+        <li>Live practice partners</li>
+        <li>Repeated feedback</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="label">My role</div>
+  <h2>I worked across the whole loop, with the most depth in research and design</h2>
+  <div class="cards c2">
+    <article class="card"><div class="q">UR <span class="pill">Lead focus</span></div><h3>User research</h3><p>Ran moderated Zoom sessions with think-aloud and post-study interviews; co-developed the codebook and themes through reflexive thematic analysis.</p></article>
+    <article class="card"><div class="q">UX <span class="pill">Lead focus</span></div><h3>Interaction design</h3><p>Shaped the learning flow, the in-context technique labels, and the retry-then-model pattern; turned formative feedback into concrete product changes.</p></article>
+    <article class="card"><div class="q">DA</div><h3>Evaluation &amp; analysis</h3><p>Independently annotated all 60 facilitator responses to build the gold standard (inter-rater F1 = 0.93); ran the between-condition comparisons.</p></article>
+    <article class="card"><div class="q">PR</div><h3>Prototyping &amp; communication</h3><p>Worked on the voice and LLM pipeline end to end; co-wrote the paper and designed the conference poster and lightning talk.</p></article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="label">Design principles</div>
+  <h2>Three principles guided every decision</h2>
+  <div class="principles">
+    <div class="pr"><h3>Practice by doing</h3><p>Facilitation is learned by doing, not watching. Every module asks the learner to respond, not just read.</p></div>
+    <div class="pr"><h3>Keep the real pressure</h3><p>Voice, multiple speakers, and unscripted responses are what make the task hard, so we kept them in on purpose.</p></div>
+    <div class="pr flag"><h3>Reflection over grading</h3><p>There's no single right way to respond. Feedback names what you did and why it matters, then asks a reflection question.</p></div>
+  </div>
+
+  <div class="col sub">
+    <h3>The learning loop</h3>
+    <p>Learners move through five techniques drawn from intergroup dialogue research. Each module follows the same five-step rhythm, so learners spend their attention on the skill rather than on figuring out the interface.</p>
+  </div>
+  <ol class="steps-seq" style="--n:5" aria-label="The five steps of each module">
+    <li><i>Step 1</i>See the map<small>A persistent sidebar shows all five techniques and where you are.</small></li>
+    <li><i>Step 2</i>Learn it<small>Definition, examples, and expert audio modeling.</small></li>
+    <li><i>Step 3</i>Listen<small>Three AI personas share experiences around a virtual table.</small></li>
+    <li><i>Step 4</i>Respond out loud<small>Speak as the facilitator and get technique-level feedback.</small></li>
+    <li><i>Step 5</i>Hear an expert<small>After up to 3 tries, a modeled response plays before you move on.</small></li>
+  </ol>
+  <div class="chips" aria-label="The five techniques"><span>Validation</span><span>Invitation</span><span>Modeling Examples</span><span>Ask Follow-Up Questions</span><span>Making Connections</span></div>
+
+  <figure class="fig-full">
+    <img class="shot" loading="lazy" src="img/ft-2.jpg" alt="System architecture: speech input, speech-to-text, GPT-4o evaluator, branch to scaffolding or reinforcement feedback, delivered to UI and logged to MongoDB" width="2200" height="782">
+    <figcaption><b>Under the hood</b>OpenAI tts-1 voices the personas, whisper-1 transcribes the learner, and GPT-4o classifies which techniques were used. Feedback then branches. A partial attempt gets scaffolding (what's missing, suggested phrasing). A successful one gets reinforcement (confirmation plus alternatives). Nothing is ever just marked "wrong."</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <div class="label">Research process</div>
+  <h2>Build, listen, change, then test</h2>
+  <div class="timeline">
+    <div class="tl">
+      <div class="label">Stage 1 · Formative study · N = 12</div>
+      <h3>Everyone used the full system; we focused on friction</h3>
+      <p class="muted">Moderated sessions with think-aloud. Two pieces of feedback came up repeatedly, and both led to product changes:</p>
+      <div class="heard">
+        <article>
+          <blockquote class="said"><small>What we heard</small>"There is no single right way to facilitate."</blockquote>
+          <div class="did"><small>What we changed</small><p>The single-answer evaluation felt artificial, so we redesigned it to let learners select <strong>one or more</strong> techniques per response.</p></div>
+        </article>
+        <article>
+          <blockquote class="said"><small>What we heard</small>"I thought my answer was good enough. Why did the feedback tell me it needs to be improved further?"</blockquote>
+          <div class="did"><small>What we changed</small><p>Mandatory extra practice after a first-try success felt patronizing, so we made it <strong>optional</strong>. Respecting what learners already know matters for motivation.</p></div>
+        </article>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="label">Stage 2 · Controlled pilot · N = 12</div>
+      <h3>Randomized comparison: AI feedback vs. self-reflection</h3>
+      <p class="muted">Six participants got AI feedback after every response; six reflected on their own. Everything else was identical, which isolated the effect of feedback. Each 60-minute session ended with an unscaffolded live evaluation (three AI personas discussing immigration) and an interview where participants were shown the <em>other</em> condition and asked which they'd prefer.</p>
+      <div class="tiles">
+        <div><strong>60</strong><span>facilitator responses double-annotated by two researchers</span></div>
+        <div><strong>0.93</strong><span>inter-rater F1; disagreements resolved to a gold standard</span></div>
+        <div><strong>12</strong><span>transcripts coded with a shared codebook (reflexive thematic analysis)</span></div>
+        <div><strong>4</strong><span>themes, each tied to a concrete design implication</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="label">Findings</div>
+  <h2>Structured practice worked in both groups. Feedback changed how learners saw themselves.</h2>
+  <div class="cards c2">
+    <article class="card">
+      <div class="q">Technique accuracy (F1)</div>
+      <h3>Technique accuracy was comparable</h3>
+      <div class="versus">
+        <div><strong>0.63</strong><span>AI feedback</span></div>
+        <div><strong>0.64</strong><span>Self-reflection</span></div>
+      </div>
+      <p class="note">p = .75. With n = 6 per group we read this as inconclusive, not as "feedback doesn't help." One plausible reading is that structured practice itself is the main active ingredient.</p>
+    </article>
+    <article class="card">
+      <div class="q">Change in self-rated comfort</div>
+      <h3>But AI feedback lowered comfort</h3>
+      <div class="diverge" role="img" aria-label="Change in self-rated comfort: AI feedback minus 0.67, self-reflection plus 0.33">
+        <div><i class="neg"></i><b>−0.67</b></div>
+        <div><i class="pos"></i><b>+0.33</b></div>
+      </div>
+      <div class="diverge-x"><span>AI feedback</span><span>Self-reflection</span></div>
+      <p class="note">p = .018. Performance held steady while confidence dipped. Feedback made gaps <em>visible</em>. (Groups also differed at baseline, so we treat this cautiously.)</p>
+    </article>
+  </div>
+
+  <div class="cards c2 themes">
+    <article class="card"><div class="q">Theme 1</div><h3>Naming a skill makes it usable</h3><p>All 12 participants were already doing these things intuitively. The labels didn't teach new behaviors; they made existing ones visible and deliberate.</p><blockquote>"People use them very frequently, but I didn't know they had names and explanations."</blockquote><div class="move"><small>Design move</small>Surface the framework in context, during practice.</div></article>
+    <article class="card"><div class="q">Theme 2</div><h3>One technique is much harder</h3><p>Every participant named Making Connections the hardest, because it means holding several speakers in memory at once. The logs agreed: it had among the highest non-completion rates, and learners re-read transcripts only in this module.</p><blockquote>"That's the hardest thing to do… bridge together everybody's different viewpoints."</blockquote><div class="move"><small>Design move</small>Differentiated scaffolding: recall steps, compare-and-contrast prompts.</div></article>
+    <article class="card"><div class="q">Theme 3</div><h3>Voice forces a deliberate response</h3><p>10 of 12 endorsed voice despite the initial discomfort. You can't edit speech before you send it, so it creates the same in-the-moment commitment that real conversations demand.</p><blockquote>"This helped me take a pause and think a lot more beforehand, versus typing."</blockquote><div class="move"><small>Design move</small>Pick the modality for what it does to cognition, not just for realism.</div></article>
+    <article class="card"><div class="q">Theme 4</div><h3>People want feedback, even imperfect feedback</h3><p>Almost every participant preferred AI feedback to self-practice, including control participants who never received it, and treatment participants who questioned its accuracy.</p><blockquote>"I need feedback, otherwise what is the meaning of practice?"</blockquote><div class="move"><small>Design move</small>Treat feedback as core to the experience, not an add-on.</div></article>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div class="label">What I took away</div>
+    <h2>Lessons I'd bring to any AI product built around people's emotions</h2>
+    <p class="col">FaciliTrain is about facilitation, but the hardest design questions weren't specific to facilitation. They came up wherever an AI sits inside a sensitive human conversation and tries to help someone do better at it.</p>
+    <div class="lessons">
+      <article><h3>Design for the emotional side, not just the informational one</h3><p>Accurate feedback still cost learners confidence. If an AI shows people their gaps, the product also has to help them recover from seeing those gaps. That's a design responsibility, not something to fix later.</p></article>
+      <article><h3>Trust and accuracy are separate variables</h3><p>Users relied on AI feedback they openly doubted. That's a gift and a risk at the same time, and it means trust calibration has to be designed on purpose.</p></article>
+      <article><h3>Augment the human, don't replace them</h3><p>We chose to make people more capable in conversations that should stay human. That framing changed what we built and what we measured.</p></article>
+      <article><h3>Small samples, honest claims</h3><p>Pairing logs with interviews let us find real design signal with 24 people, while being clear about which results were inconclusive. Rigor includes saying what you don't know.</p></article>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="label">Limitations</div>
+  <div class="box" style="margin-top:14px"><strong>Limitations, stated plainly:</strong> n = 6 per condition; groups differed in prior experience and baseline comfort; MIT-affiliated sample; no longitudinal follow-up. Both groups used the same simulation, so the study isolates feedback but not the value of the simulation itself.</div>
+</section>
+
+<section class="wrap">
+  <div class="label">Publication</div>
+  <div class="box" style="margin-top:14px">Hang Jiang, Yuanxin Zhu, Diyi Yang, Yoon Kim, Deb Roy, and Jad Kabbara. 2026. <strong>FaciliTrain: Practicing Facilitation Skills through AI-Simulated Group Dialogue.</strong> In <em>Companion of the Computer-Supported Cooperative Work and Social Computing (CSCW Companion '26)</em>, Salt Lake City, UT, USA.</div>
+  <div class="cta" style="margin-top:20px">
+    <a class="btn solid" href="https://doi.org/10.1145/3785651.3831566" target="_blank" rel="noopener">Read the paper (ACM DL)</a>
+  </div>
+  <div class="pager">
+    <a href="#home">All work</a>
+    <a class="nextp" href="#ar-training"><small>Next case study</small>AR-Assisted <span>Laser Cutter Training</span></a>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- ============================= AR TRAINING ============================= -->
+<div class="view" id="view-ar-training" tabindex="-1" hidden>
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="label">Case study · AR · 3D interaction design · 2026</div>
+      <h1 class="long">AR-Assisted <span>Laser Cutter Training</span></h1>
+      <p class="thesis">In-place AR guidance for first-time laser cutter users.</p>
+    </div>
+    <ul class="spec" aria-label="Project details">
+      <li><b>Course</b><span>Cornell Tech · 3D Interaction Design</span></li>
+      <li><b>Timeline</b><span>Spring 2026</span></li>
+      <li><b>Setting</b><span>MakerLAB laser cutter workflow</span></li>
+      <li><b>Interactions</b><span>Gaze + pinch, swipe, voice + text</span></li>
+      <li><b>Prototype</b><span>High-fidelity video walkthrough</span></li>
+      <li><b>Evaluation</b><span>Think-aloud sessions with 4 first-time users</span></li>
+    </ul>
+  </div>
+  <figure class="hero-fig">
+    <img class="full" src="img/ar-orient.jpg" alt="AR prototype still: a Materials icon floating beside the materials shelf with a Pinch to open prompt" width="1456" height="818">
+  </figure>
+  <div class="hero-cap"><span>A tutorial icon sits beside the materials shelf. The learner looks at it and pinches to open the guidance.</span><span>AR elements composited onto real MakerLAB footage.</span></div>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="col">
+    <div class="label">Overview</div>
+    <h2>Instructions placed where the work happens</h2>
+    <p class="lede">The project explores how augmented reality could guide beginners through a MakerLAB laser cutter workflow. It places instructions near the materials, software, and machine controls that learners need at each step.</p>
+  </div>
+  <div class="cta" style="margin-top:24px">
+    <a class="btn solid" href="https://drive.google.com/file/d/19k9FmlmmS2k1T0iaxV9t6u4zsiiMfUa5/view" target="_blank" rel="noopener">Watch the demo video</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="two">
+    <div class="col">
+      <div class="label">The learner and the task</div>
+      <h2>A beginner has to move between three stations</h2>
+      <p class="lede">The primary persona is a first-time or near-first-time MakerLAB user.</p>
+      <p>A beginner has to identify materials, prepare a file at the computer, and find unfamiliar controls at the laser cutter. The design goal was to keep instructions close to the current task as the learner moved between those stations.</p>
+    </div>
+    <aside class="skills" aria-label="What a beginner has to do">
+      <div class="label">A beginner has to</div>
+      <ol>
+        <li>Identify materials</li>
+        <li>Prepare a file at the computer</li>
+        <li>Find unfamiliar controls at the laser cutter</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">Ideation and storyboard</div>
+    <h2>Gaze to point, pinch to confirm, voice for open questions</h2>
+    <p>The team sketched alternatives independently before comparing voice commands, gaze-driven guidance, and a pinch-activated menu. Hand raycasting was considered for pointing, but selecting small targets was a concern. The final concept combined gaze to identify a target, pinch to confirm a selection, and voice for open-ended help.</p>
+  </div>
+  <figure class="fig-full">
+    <img class="shot" loading="lazy" src="img/ar-storyboard.jpg" alt="Eight-frame hand-drawn storyboard of the proposed AR workflow, from the noisy workshop problem to a safety green light" width="1488" height="812">
+    <figcaption><b>Storyboard</b>Early team storyboard showing the proposed AR workflow. Sketch generated with Google Gemini, as credited in the course report.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <div class="label">Interaction techniques</div>
+  <h2>Four interactions and why the team chose each</h2>
+  <div class="cards c2 themes">
+    <article class="card"><div class="q">Open guidance</div><h3>Gaze + pinch</h3><p>Look toward a workspace hotspot and pinch to open its tutorial.</p><div class="why"><small>Why the team chose it</small>Keeps guidance near the object the learner is already looking at and separates pointing from confirmation.</div></article>
+    <article class="card"><div class="q">Navigate steps</div><h3>Horizontal swipe</h3><p>Move forward or backward through a tutorial.</p><div class="why"><small>Why the team chose it</small>Gives the learner a consistent way to navigate steps without returning to a separate screen.</div></article>
+    <article class="card"><div class="q">Ask for help</div><h3>Voice + text</h3><p>Ask an open-ended question and receive spoken and on-screen guidance.</p><div class="why"><small>Why the team chose it</small>Provides clarification alongside structured instructions. On-screen text also supports use in a noisy room.</div></article>
+    <article class="card"><div class="q">Check before cutting</div><h3>Safety checklist</h3><p>Show blocking conditions and the proposed ready or stop state before a cut.</p><div class="why"><small>Why the team chose it</small>Makes prerequisites visible at the moment they matter. The concept drew on a near-miss involving a material setting reported in earlier research.</div></article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">Prototype</div>
+    <h2>A video walkthrough built on real MakerLAB footage</h2>
+    <p>The prototype is a high-fidelity video walkthrough built by compositing AR elements onto real MakerLAB footage. It covers the full workflow from orientation and material selection to file setup, machine setup, and the pre-cut check. The video shows the intended timing and placement of the interactions.</p>
+  </div>
+  <div class="wide">
+    <figure><img class="shot" loading="lazy" src="img/ar-orient.jpg" alt="The starting prompt orients the learner on entering the laser room" width="1456" height="818"><figcaption><b>1. Orient in the workspace</b>A starting prompt introduces the workflow. Tutorial icons appear near the materials shelf, the computer station, and the laser cutter so learners can open guidance where they need it.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/ar-software.jpg" alt="At the computer station, the proposed overlay breaks the workflow into file import, parameters, and cut" width="1456" height="838"><figcaption><b>2. Prepare the file</b>At the computer station, an illustrated tutorial groups tasks into file import, parameters, and cutting.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/ar-zheight.jpg" alt="The Z-height tutorial shows the current step and a control for moving back" width="1485" height="812"><figcaption><b>3. Set up the machine</b>Step panels place illustrated instructions beside unfamiliar machine controls. The Z-height view demonstrates swipe navigation.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/ar-keyswitch.jpg" alt="A numbered tutorial points the learner to the key switch" width="1400" height="868"><figcaption><b>3. Set up the machine: key switch</b>The key-switch view pairs a numbered instruction with an annotated reference image.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/ar-checklist.jpg" alt="Prototype still showing a safety checklist over real MakerLAB footage" width="1462" height="812"><figcaption><b>4. Check readiness before cutting</b>The proposed checklist tracks four blocking conditions and displays a stop state until all are satisfied. The example shows three conditions cleared while focus remains unresolved.</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="img/ar-voice.jpg" alt="The voice assistant answers a question about opening the machine" width="1440" height="840"><figcaption><b>5. Ask for help when needed</b>A learner can ask a question about an unfamiliar action. The example shows the assistant responding in spoken audio and on-screen text while the learner stays at the machine.</figcaption></figure>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div class="label">Evaluation</div>
+    <h2>Three of four preferred the AR guidance to the existing text instructions</h2>
+    <p class="col">Four first-time or near-first-time laser cutter users watched the video prototype in one-on-one think-aloud sessions. They described what each interface cue meant, where they expected to act next, and what felt unclear. Participants valued illustrated steps, visible interaction prompts, and the option to ask for help.</p>
+    <div class="tiles c3">
+      <div><strong>4</strong><span>first-time or near-first-time laser cutter users</span></div>
+      <div><strong>1:1</strong><span>think-aloud sessions with the video prototype</span></div>
+      <div><strong>3 of 4</strong><span>preferred the proposed AR guidance to the existing text-based instructions</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="label">What the findings changed</div>
+  <h2>Three things participants noticed, and the design change for each</h2>
+  <div class="heard c3">
+    <article>
+      <div class="said" style="font-style:normal"><small>What participants noticed</small>Pictures alone sometimes left the next action unclear, while longer text took attention away from the task.</div>
+      <div class="did"><small>Proposed design change</small><p>Add short labels to illustrations and make longer explanations available on demand.</p></div>
+    </article>
+    <article>
+      <div class="said" style="font-style:normal"><small>What participants noticed</small>Two participants identified clearer guidance at physical controls as their top improvement.</div>
+      <div class="did"><small>Proposed design change</small><p>Add persistent labels at controls such as the key switch and highlight the control needed for the current step.</p></div>
+    </article>
+    <article>
+      <div class="said" style="font-style:normal"><small>What participants noticed</small>A participant expected Materials to show drawer contents, and learners had trouble identifying stock at the shelf.</div>
+      <div class="did"><small>Proposed design change</small><p>Label materials where they sit and rename the tutorial entry Material Guide.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col">
+    <div class="label">What's next</div>
+    <h2>What to test next</h2>
+    <p>A live AR prototype would let the team measure how quickly a beginner can identify the intended material or control and whether they need help completing each step of a supervised walkthrough. The video study established how participants interpreted the guidance and what they found useful. A live study would extend that work to interaction timing, gesture recognition, and tracking.</p>
+  </div>
+  <div class="pager">
+    <a href="#home">All work</a>
+    <a class="nextp" href="#cyberduck"><small>Next case study</small>Cyber<span>Duck</span></a>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Yuanxin (Yannis) Zhu · Cornell Tech · 2026</span>
+    <span><a href="#home">Work</a> · <a href="#cyberduck">CyberDuck</a> · <a href="#trachpal">TrachPal</a> · <a href="#facilitrain">FaciliTrain</a> · <a href="#ar-training">AR Training</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var names=['home','cyberduck','trachpal','facilitrain','ar-training'];
+  function current(){
+    var h=(location.hash||'').replace('#','');
+    return names.indexOf(h)>-1?h:'home';
+  }
+  function show(focus){
+    var name=current();
+    names.forEach(function(n){
+      document.getElementById('view-'+n).hidden=(n!==name);
+    });
+    document.querySelectorAll('.site ul a').forEach(function(a){
+      if(a.getAttribute('data-view')===name){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    window.scrollTo(0,0);
+    if(focus){
+      try{document.getElementById('view-'+name).focus({preventScroll:true});}catch(e){}
+    }
+  }
+  window.addEventListener('hashchange',function(){show(true);});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&a.getAttribute('href')==='#'+current()){window.scrollTo(0,0);}
+  });
+  show(false);
+})();
+</script>
+</body>
+</html>
